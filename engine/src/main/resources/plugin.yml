@@ -1,0 +1,6 @@
+name: Game-Engine
+version: "${version}"
+main: dev.lumenmp.game.GameEnginePlugin
+api-version: "26.3"
+author: kurai
+depend: [Paper-Engine]

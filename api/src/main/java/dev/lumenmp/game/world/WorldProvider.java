@@ -1,4 +1,4 @@
-package dev.lumenmp.game.World;
+package dev.lumenmp.game.world;
 
 import org.bukkit.World;
 

@@ -3,7 +3,7 @@ package dev.lumenmp.game.type;
 import dev.kurai.i18n4j.TranslationKey;
 import dev.lumenmp.common.identifier.Identifiable;
 import dev.lumenmp.common.name.Nameable;
-import dev.lumenmp.game.World.WorldProvider;
+import dev.lumenmp.game.world.WorldProvider;
 import dev.lumenmp.game.phase.Phase;
 import dev.lumenmp.game.team.TeamSettings;
 

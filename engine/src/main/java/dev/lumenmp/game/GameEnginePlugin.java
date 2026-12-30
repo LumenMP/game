@@ -1,5 +1,6 @@
 package dev.lumenmp.game;
 
+import dev.lumenmp.game.host.HostResolver;
 import dev.lumenmp.game.host.HostServiceImpl;
 import dev.lumenmp.paper.LumenEngine;
 import org.bukkit.plugin.ServicePriority;
@@ -35,6 +36,8 @@ public final class GameEnginePlugin extends JavaPlugin {
                 this.lumenEngine,
                 new HostServiceImpl(this));
         this.getServer().getServicesManager().register(GameEngine.class, this.gameEngine, this, ServicePriority.Normal);
+
+        this.gameEngine.hostService().handle(this::initialHost);
     }
 
     private @Nullable UUID initialHost() {

@@ -3,6 +3,8 @@ package dev.lumenmp.game;
 import dev.lumenmp.game.host.HostServiceImpl;
 import dev.lumenmp.game.listener.GameListener;
 import dev.lumenmp.game.listener.MatchMessageListener;
+import dev.lumenmp.game.team.TeamDisplayServiceImpl;
+import dev.lumenmp.game.type.GameService;
 import dev.lumenmp.game.type.GameServiceImpl;
 import dev.lumenmp.paper.LumenEngine;
 import dev.lumenmp.paper.event.EventService;
@@ -34,12 +36,14 @@ public final class GameEnginePlugin extends JavaPlugin {
         }
 
         final EventService eventService = this.lumenEngine.eventService(this);
+        final GameService gameService = new GameServiceImpl(this, this.lumenEngine, eventService);
         this.gameEngine = new GameEngineImpl(
                 eventService,
                 this.lumenEngine.lampBuilder(this).build(),
                 this.lumenEngine,
-                new GameServiceImpl(this, this.lumenEngine, eventService),
-                new HostServiceImpl(this, eventService));
+                gameService,
+                new HostServiceImpl(this, eventService),
+                new TeamDisplayServiceImpl(gameService));
         this.getServer().getServicesManager().register(GameEngine.class, this.gameEngine, this, ServicePriority.Normal);
         eventService.registerListeners(new GameListener(this.gameEngine), new MatchMessageListener());
 

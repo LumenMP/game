@@ -12,6 +12,9 @@ final class HostResolverTask implements Runnable {
     public void run() {
         for (final TickableHostResolver resolver : this.hostService.tickableHostResolvers()) {
             this.hostService.handle(resolver);
+            if (this.hostService.host() != null) {
+                return;
+            }
         }
     }
 }

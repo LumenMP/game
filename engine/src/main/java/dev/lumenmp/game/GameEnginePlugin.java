@@ -1,8 +1,8 @@
 package dev.lumenmp.game;
 
-import dev.lumenmp.game.host.HostResolver;
 import dev.lumenmp.game.host.HostServiceImpl;
 import dev.lumenmp.paper.LumenEngine;
+import dev.lumenmp.paper.event.EventService;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jspecify.annotations.Nullable;
@@ -30,11 +30,12 @@ public final class GameEnginePlugin extends JavaPlugin {
             return;
         }
 
+        final EventService eventService = this.lumenEngine.eventService(this);
         this.gameEngine = new GameEngineImpl(
-                this.lumenEngine.eventService(this),
+                eventService,
                 this.lumenEngine.lampBuilder(this).build(),
                 this.lumenEngine,
-                new HostServiceImpl(this));
+                new HostServiceImpl(this, eventService));
         this.getServer().getServicesManager().register(GameEngine.class, this.gameEngine, this, ServicePriority.Normal);
 
         this.gameEngine.hostService().handle(this::initialHost);

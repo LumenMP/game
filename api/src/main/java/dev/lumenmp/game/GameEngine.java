@@ -1,6 +1,7 @@
 package dev.lumenmp.game;
 
 import dev.lumenmp.game.host.HostService;
+import dev.lumenmp.game.type.GameService;
 import dev.lumenmp.paper.LumenEngine;
 import dev.lumenmp.paper.event.EventService;
 import org.bukkit.Bukkit;
@@ -23,6 +24,8 @@ public interface GameEngine {
     Lamp<BukkitCommandActor> lamp();
 
     LumenEngine paperEngine();
+
+    GameService gameService();
 
     HostService hostService();
 }

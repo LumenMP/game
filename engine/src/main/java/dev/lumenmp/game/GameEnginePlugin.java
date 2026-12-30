@@ -1,6 +1,9 @@
 package dev.lumenmp.game;
 
 import dev.lumenmp.game.host.HostServiceImpl;
+import dev.lumenmp.game.listener.GameListener;
+import dev.lumenmp.game.listener.MatchMessageListener;
+import dev.lumenmp.game.type.GameServiceImpl;
 import dev.lumenmp.paper.LumenEngine;
 import dev.lumenmp.paper.event.EventService;
 import org.bukkit.plugin.ServicePriority;
@@ -35,8 +38,10 @@ public final class GameEnginePlugin extends JavaPlugin {
                 eventService,
                 this.lumenEngine.lampBuilder(this).build(),
                 this.lumenEngine,
+                new GameServiceImpl(this, this.lumenEngine, eventService),
                 new HostServiceImpl(this, eventService));
         this.getServer().getServicesManager().register(GameEngine.class, this.gameEngine, this, ServicePriority.Normal);
+        eventService.registerListeners(new GameListener(this.gameEngine), new MatchMessageListener());
 
         this.gameEngine.hostService().handle(this::initialHost);
     }

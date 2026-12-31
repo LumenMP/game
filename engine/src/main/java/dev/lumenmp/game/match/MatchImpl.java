@@ -16,7 +16,7 @@ import dev.lumenmp.game.team.TeamService;
 import dev.lumenmp.game.team.TeamServiceImpl;
 import dev.lumenmp.game.timer.TimerService;
 import dev.lumenmp.game.timer.TimerServiceImpl;
-import dev.lumenmp.game.type.Game;
+import dev.lumenmp.game.type.GameType;
 import dev.lumenmp.paper.LumenEngine;
 import dev.lumenmp.paper.event.EventService;
 import dev.lumenmp.paper.player.LumenPlayer;
@@ -45,7 +45,7 @@ public final class MatchImpl implements Match {
     private static final int TEAM_DISPLAY_PERIOD_TICKS = 5;
     private static final int LAST_ATTACK_LIFETIME_TICKS = 15 * TICKS_PER_SECOND;
 
-    private final Game game;
+    private final GameType gameType;
     private final Plugin plugin;
     private final LumenEngine paperEngine;
     private final EventService eventService;
@@ -63,19 +63,19 @@ public final class MatchImpl implements Match {
     private CompletableFuture<Void> lastBroadcast = CompletableFuture.completedFuture(null);
 
     public MatchImpl(
-            final Game game, final Plugin plugin, final LumenEngine paperEngine, final EventService eventService) {
-        this.game = game;
+            final GameType gameType, final Plugin plugin, final LumenEngine paperEngine, final EventService eventService) {
+        this.gameType = gameType;
         this.plugin = plugin;
         this.paperEngine = paperEngine;
         this.eventService = eventService;
-        this.world = game.worldProvider().world();
-        this.dominion = new EntityRepository.Factory().create(game.id());
+        this.world = gameType.worldProvider().world();
+        this.dominion = new EntityRepository.Factory().create(gameType.id());
         this.timerService = new TimerServiceImpl(this, plugin, eventService);
-        this.teamService = new TeamServiceImpl(this, plugin.getServer(), game.teamSettings());
+        this.teamService = new TeamServiceImpl(this, plugin.getServer(), gameType.teamSettings());
         this.teamDisplayTask = new TeamDisplayTask(this);
         this.players = new ConcurrentHashMap<>();
         this.disconnectionTasks = new HashMap<>();
-        this.phase = game.initialPhase();
+        this.phase = gameType.initialPhase();
     }
 
     public void start() {
@@ -100,8 +100,8 @@ public final class MatchImpl implements Match {
     }
 
     @Override
-    public Game game() {
-        return this.game;
+    public GameType game() {
+        return this.gameType;
     }
 
     @Override

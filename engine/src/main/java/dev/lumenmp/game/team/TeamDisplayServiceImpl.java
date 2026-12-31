@@ -2,7 +2,7 @@ package dev.lumenmp.game.team;
 
 import dev.lumenmp.common.repository.Repository;
 import dev.lumenmp.game.match.Match;
-import dev.lumenmp.game.type.GameService;
+import dev.lumenmp.game.GameService;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;

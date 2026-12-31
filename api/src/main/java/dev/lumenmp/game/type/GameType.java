@@ -9,7 +9,7 @@ import dev.lumenmp.game.team.TeamSettings;
 
 import java.util.Collection;
 
-public interface Game extends Identifiable<String>, Nameable<TranslationKey> {
+public interface GameType extends Identifiable<String>, Nameable<TranslationKey> {
 
     Collection<String> developers();
 

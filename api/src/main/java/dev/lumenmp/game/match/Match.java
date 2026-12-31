@@ -7,7 +7,7 @@ import dev.lumenmp.game.player.GamePlayer;
 import dev.lumenmp.game.player.PlayerState;
 import dev.lumenmp.game.team.TeamService;
 import dev.lumenmp.game.timer.TimerService;
-import dev.lumenmp.game.type.Game;
+import dev.lumenmp.game.type.GameType;
 import net.kyori.adventure.text.ComponentLike;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -19,7 +19,7 @@ import java.util.UUID;
 
 public interface Match {
 
-    Game game();
+    GameType game();
 
     World world();
 

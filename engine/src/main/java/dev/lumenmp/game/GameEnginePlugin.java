@@ -4,8 +4,6 @@ import dev.lumenmp.game.host.HostServiceImpl;
 import dev.lumenmp.game.listener.GameListener;
 import dev.lumenmp.game.listener.MatchMessageListener;
 import dev.lumenmp.game.team.TeamDisplayServiceImpl;
-import dev.lumenmp.game.type.GameService;
-import dev.lumenmp.game.type.GameServiceImpl;
 import dev.lumenmp.paper.LumenEngine;
 import dev.lumenmp.paper.event.EventService;
 import org.bukkit.plugin.ServicePriority;
